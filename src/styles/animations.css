@@ -1,0 +1,85 @@
+/* Heritage luxury motion primitives — all animations honor prefers-reduced-motion */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modal-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes orbit-halo-a {
+  0%,
+  100% {
+    transform: rotateX(62deg) rotateY(-18deg) rotateZ(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotateX(56deg) rotateY(16deg) rotateZ(180deg) translateY(-10px);
+  }
+}
+
+@keyframes orbit-halo-b {
+  0%,
+  100% {
+    transform: rotateX(-52deg) rotateY(24deg) rotateZ(360deg) scale(1);
+  }
+  50% {
+    transform: rotateX(-44deg) rotateY(-20deg) rotateZ(180deg) scale(1.04);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modal-pop 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-orbit-a {
+  animation: orbit-halo-a 18s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-orbit-b {
+  animation: orbit-halo-b 24s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-slide-in,
+  .animate-modal-pop,
+  .animate-orbit-a,
+  .animate-orbit-b {
+    animation: none !important;
+  }
+}
